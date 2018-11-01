@@ -3,5 +3,5 @@ If you've ever taken a look through the files within your Arma 3 Steam installat
 
 **more needed**
 
-#### Tools for building and extracting PBOs
+### Tools for building and extracting PBOs
 There are numerous tools for both building and extracting PBOs, some of which will be highlighted in the Mikero's Tools and alternatives to Mikero's Tools sections.
