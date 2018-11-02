@@ -1,4 +1,4 @@
 # Using Google Effectively
 Being a latecomer to terrain making definitely has its benefits, namely that almost all of the issues you'll experience have been encountered before, and usually, there are solutions available online. Utilizing Google's search engine with certain parameters can help you narrow down the search. A couple of useful ones are...
 * Searching `some search phrase here site:https://forums.bohemia.net/` this will search just the website https://forums.bohemia.net/ for the phrase `some search phrase here`.
-* Using quotes around a block of text in a search will try and only show results that include the text surrounded by the quotations, for example `arma 3 terrain "some specific error message here" will try and match the results with the exact text of `some specific error message here`.
+* Using quotes around a block of text in a search will try and only show results that include the text surrounded by the quotations, for example searching `arma 3 terrain "some specific error message here"` will try and match the results with the exact text of `some specific error message here`.
