@@ -1,14 +1,16 @@
 # Why use Mikero's Tools?
 If you've seen prior information and guides on mod making for Arma 3, you've undoubtedly seen recommendations to use Mikero's Tools. However, I don't think they always give the rationale behind why Mikero's Tools are the go-to choice.
 
+Mikero, with the help of others, has continued to offer frequent updates and support for his tools for god knows how many years (10+?). He is accessible in Discord, and possibly Skype if that's even still used. He is quick to fix issues, provided it's an agreeable issue that's easy to reproduce. Fairly extensive documentation is available in `C:\Program Files (x86)\Mikero\DePboTools\docs`, and you get bonus points for finding undocumented features. Plus he has goats.
 
-**more needed**
+I think pboProject is hands down the best tool for any terrain maker, as well as being arguably the best for work with models. It'll save you hours of hair pulling and wasted time opening and closing Arma trying to figure out where you might have made an error. This is because pboProject does extensive checking of nearly all files in the project folder for correct paths, incorrect config syntax, etc. Subsequently, if an error is found you'll typically get an error in the console window or packing log with information about what file, what line, and what specifically the error is. When someone is using pboProject for the first time it's pretty much expected that they'll need to fix multiple errors before pboProject will let them even pack the PBO, as pboProject will exit packing if it finds an error. There can be circumstances where pboProject will give you an error for something that is benign, in which case you can try and persuade him to make it a warning, rather than an error.
 
+**Making a map for Arma is hard enough as it is, don't make it harder on yourself by using an inadequate tool.**
 
 ## Free vs. Paid
 Mikero's Tools are available in both a [free](https://armaservices.maverick-applications.com/Products/MikerosDosTools/FileBrowserFree) and [paid](https://armaservices.maverick-applications.com/Products/MikerosDosTools/) version. As a newcomer to terrain making, you can absolutely get by with the free version of Mikero's Tools, and shouldn't feel pressured to upgrade until you think it's worth the investment.
 
-While the free version of the tools is usually updated semi-annually, the paid version receives much more frequent updates and has access to a wider variety of programs. Three notable tools within the paid version are DeP3d, DeRtm, and DeWrp, which can be used for learning how BI or other addon makers (if allowed in their license) configure certain properties. Also included in the paid version are ConvertWrp, MoveFolder, and MoveObject, which in my opinion are absolutely essential if you are working with files that come from a previous Arma title, or working with files that were shared with you by another addon maker. This is because ConvertWrp can be used to convert map files to a format that you can use to import into Terrain Builder. Secondly, MoveFolder and MoveObject make mass changing the paths used in files completely effort and worry-free.
+While the free version of the tools is usually updated semi-annually, the paid version receives much more frequent updates and has access to a wider variety of programs. Three notable tools within the paid version are DeP3d, DeRtm, and DeWrp, which can be used for learning how BI or other addon makers (if allowed in their license) configure certain properties within models, animations, and map frame properties. Also included in the paid version are ConvertWrp, MoveFolder, and MoveObject, which in my opinion are absolutely essential if you are working with files that come from a previous Arma title, or working with files that were shared with you by another addon maker. This is because ConvertWrp can be used to convert map files to a format that you can use to import into Terrain Builder. Secondly, MoveFolder and MoveObject make mass changing the paths used in files nearly effort and worry-free.
 
 
 
@@ -50,7 +52,7 @@ armake is a cross-platform and open-source implementation of Arma's modding tool
 ### Arma 3 Tools
 Included within the [Arma 3 Tool installation from Steam](https://store.steampowered.com/app/233800/Arma_3_Tools/) is [Addon Builder](https://community.bistudio.com/wiki/Addon_Builder), which can be used to build PBOs. However, I would strongly recommend against using it, especially for terrain making, as it includes very limited error checking capabilities. In addition, it has many different quirks that someone unfamiliar with the program won't know about, and in my opinion, will subsequently result in wasted time trying to figure out why something that should be a non-issue is not working.
 
-To give an example on my prior statement about some of the quirks I've experience when using Addon Builder previously:
+To give an example on my prior statement about a quirk of Addon Builder I've experienced previously:
 1. Build a PBO and check the box within Addon Builder to binarize.
 2. Make a change to the model.
 3. Build the PBO again with binarize still checked.
