@@ -1,5 +1,6 @@
 # Why use Mikero's Tools?
-If you've seen prior information and guides on mod making for Arma 3, you've undoubtedly seen recommendations to use Mikero's Tools. However, I don't think they always give the rational behind why Mikero's Tools are the go-to choice.
+If you've seen prior information and guides on mod making for Arma 3, you've undoubtedly seen recommendations to use Mikero's Tools. However, I don't think they always give the rationale behind why Mikero's Tools are the go-to choice.
+
 
 **more needed**
 
@@ -7,7 +8,7 @@ If you've seen prior information and guides on mod making for Arma 3, you've und
 ## Free vs. Paid
 Mikero's Tools are available in both a [free](https://armaservices.maverick-applications.com/Products/MikerosDosTools/FileBrowserFree) and [paid](https://armaservices.maverick-applications.com/Products/MikerosDosTools/) version. As a newcomer to terrain making, you can absolutely get by with the free version of Mikero's Tools, and shouldn't feel pressured to upgrade until you think it's worth the investment.
 
-While the free version of the tools are usually updated semi-annually, the paid version receives much more frequent updates and has access to a wider variety of programs. Three notable tools within the paid version are DeP3d, DeRtm, and DeWrp, which can be used for learning how BI or other addon makers (if allowed in their license) configure certain properties. Also included in the paid version are ConvertWrp, MoveFolder, and MoveObject, which in my opinion are absolutely essential if you are working with files that come from a previous Arma title, or working with files that were shared with you by another addon maker. This is because ConvertWrp can be used to convert map files to a format that you can use to import into Terrain Builder. Secondly, MoveFolder and MoveObject make mass changing the paths used in files completely effort and worry-free.
+While the free version of the tools is usually updated semi-annually, the paid version receives much more frequent updates and has access to a wider variety of programs. Three notable tools within the paid version are DeP3d, DeRtm, and DeWrp, which can be used for learning how BI or other addon makers (if allowed in their license) configure certain properties. Also included in the paid version are ConvertWrp, MoveFolder, and MoveObject, which in my opinion are absolutely essential if you are working with files that come from a previous Arma title, or working with files that were shared with you by another addon maker. This is because ConvertWrp can be used to convert map files to a format that you can use to import into Terrain Builder. Secondly, MoveFolder and MoveObject make mass changing the paths used in files completely effort and worry-free.
 
 
 
