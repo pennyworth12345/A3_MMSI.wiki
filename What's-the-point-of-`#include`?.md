@@ -12,7 +12,7 @@ class CfgWorlds
     // more stuff after this
 };
 ```
-If you've ever programmed in the C language, then you've probably seen `#include` used before, but what purpose does it serve in an Arma 3 config? Well, it's commonly used in configs to split them into more organized and manageable parts. If the `clutter.hpp` file mentioned in the previous code block contained the following:
+`#include` is commonly used in configs to split them into more organized and manageable parts. If the `clutter.hpp` file mentioned in the previous code block contained the following:
 ```
 class clutter
 {
