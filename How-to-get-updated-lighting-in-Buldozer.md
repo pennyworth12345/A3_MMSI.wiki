@@ -40,7 +40,7 @@ Unfortunately, this next part may be tedious for you in the long term. Buldozer 
 
 
 **Replace bin config**
-1. Navigate to your `P:\bin\ folder.
+1. Navigate to your `P:\bin\ folder`.
 2. [Download the config from this link](https://drive.google.com/file/d/1bYjFxG6BYZj-LL6obnnktkTWckwG3B2e/view?usp=sharing).
 3. Copy that bin config and replace the bin config that currently in `P:\bin`.
 
