@@ -1,4 +1,3 @@
-# Discord Usage
 The introduction of Discord has been a welcome addition to the many ways addon makers can communicate, share knowledge, and troubleshoot problems. If you've never used Discord before, the initial experience of joining the main [Arma 3 Discord](https://discord.gg/arma) can be overwhelming but know that the channels are separated into sections to better facilitate discussion and getting help for specific issues. General helpful information can be found in the `#info_help_tips` channel.
 
 Here are some general tips I'd like to offer for use of the Arma 3 Discord:
