@@ -77,7 +77,7 @@ Last tile source width = (tileSizeAfterOverlap * Tiles in row - Terrain size) - 
 ```
 
 # Mapframe Properties Calculations
-To start, the names in the mapframe properties window aren't very clear and to some extent wrong. However, for the sake of clarity, the labels below will match those shown in Terrain Builder. If you'd like more information on what the purpose of these properties are, then see the [What do these values do?](Mapframe-Information#What-do-the-mapframe-values-do?) section below.
+To start, the names in the mapframe properties window aren't very clear and to some extent wrong. However, for the sake of clarity, the labels below will match those shown in Terrain Builder. If you'd like more information on what the purpose of these properties are, then see the [What do these values do?](Mapframe-Information#what-do-the-mapframe-values-do) section below.
 
 ```
 Resolution (m/px) = Terrain size / Sat and mask source image size
