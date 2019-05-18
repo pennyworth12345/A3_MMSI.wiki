@@ -22,7 +22,7 @@ The image will look initially overwhelming so just focus on one color at a time,
 | 2            | 320                 | 832               | 512  | Green | 832 - 128 = 704     | 704 + 512 = 1216    |
 | 3            | 704                 | 1216              | 512  | Blue  | 1216 - 128 = 1088   | 1088 + 512 = 1600   |
 | 4            | 1088                | 1600              | 512  | Red   | 1600 - 128 = 1472   | 1472 + 512 = 1984   |
-| 5            | 1472                | 1984              | 512  | Aqua  | 1984 - 128 = 1856   | 2047 (right border) |
+| 5            | 1472                | 1984              | 512  | Aqua  | 1984 - 128 = 1856   | 2048 (right border) |
 | 6            | 1856                | 2048              | 192  | Gold  |                     |                     |
 
 
