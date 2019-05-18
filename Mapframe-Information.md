@@ -74,7 +74,13 @@ Now that we've seen the estimated size and terrain size didn't match, we can det
 tileSizeAfterOverlap = Tile size - Actual overlap
 tileSizeAfterOverlap = 512 - 128 = 384
 Last tile source width = (tileSizeAfterOverlap * Tiles in row - Terrain size) - (Actual overlap / 2)
+Last tile source width = (384 * 16 - 2048) - 64 = 192
 ```
+Meaning that the last tile has 192 pixels from the source image and then the remaining pixels for that 512 x 512 pixel tiles is `512 - 192 = 320` pixels. This is shown in the table below.
+
+First tile (first row, first column)  |  Last tile (last row, last column)
+:------------------------------------:|:--------------------------------------:
+![](https://i.imgur.com/njMm8UP.png)  |  ![](https://i.imgur.com/Zyg4Cch.png)
 
 # Mapframe Properties Calculations
 To start, the names in the mapframe properties window aren't very clear and to some extent wrong. However, for the sake of clarity, the labels below will match those shown in Terrain Builder. If you'd like more information on what the purpose of these properties are, then see the [What do these values do?](Mapframe-Information#what-do-the-mapframe-values-do) section below.
@@ -118,8 +124,42 @@ Landgrids have multiple important roles:
 When checking for collision of objects, the game will check only the landgrid the object is currently in, and those immediately adjacent to it. This means that collision wouldn't work if an object were to span more than two landgrids. Resultingly, the max size of an object horizontally can vary from one terrain to another, since the landgrid size is dependent on the cell size of a terrain. To try and guarantee an object works on all maps, the recommendation for landgrid size (texture layer size) is as close to 40 meters as you can get. Though for extremely large terrains where your cell size is larger, this may not be possible.
 
 ### Ground texture tiling
-In conjunction with parameters in the RVMATs defined in your layers.cfg, the landgrid size dictates how many times a surface texture will repeat within that landgrid size.
+In conjunction with parameters in the RVMATs defined in your `layers.cfg`, the landgrid size dictates how many times a surface texture will repeat within that landgrid size. Here is an example from one of the Tanoa surface RVMATs:
+```
+class Stage1
+{
+	texture = "a3\map_data_exp\gdt_vbeach_nopx.paa";
+	uvSource = "tex";
+	class uvTransform
+	{
+		aside[] = {5,0,0};
+		up[] = {0,5,0};
+		dir[] = {0,0,0};
+		pos[] = {0,0,0};
+	};
+};
+class Stage2
+{
+	texture = "a3\map_data_exp\gdt_vbeach_co.paa";
+	uvSource = "tex";
+	class uvTransform
+	{
+		aside[] = {5,0,0};
+		up[] = {0,5,0};
+		dir[] = {0,0,0};
+		pos[] = {0,0,0};
+	};
+};
+```
+The values to note are the aside, and up. The value of 5 means that in any given landgrid, if this texture were to be placed from end to end with itself, it would only occur 5 times. In other words, every `Landgrid / 5` you'd expect to see the texture repeating itself.
 
 ### Landgrid
-This property should really be called something along the lines of `Landgrids in row`. This value represents the width and height of the terrain, with respect to the number of landgrid cells. 
+This property should really be called something along the lines of `Landgrids in row`. This value represents the width and height of the terrain, with respect to the number of landgrid cells. Within a single tile, there are `(Tile size - Actual overlap) / Texture layer size` landgrid cells.
 
+There is an example that can be found below to illustrate the subdivision of a single tile into landgrid cells. In the first image shown, the red represents a full 512 x 512 tile, while the the blue square is the area after accounting for the `Actual overlap`. 
+
+<p align="center"><img width="512" src="https://i.imgur.com/PbJOJel.png"></p>
+
+This second image is showing the blue square shown previously being separated into individual landgrid cells. The black lines between the teal squares are the boundaries of that landgrid cell square.
+
+<p align="center"><img width="512" src="https://i.imgur.com/y0cxAfx.png"></p>
