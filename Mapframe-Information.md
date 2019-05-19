@@ -10,7 +10,7 @@ In the example image below consider the X axis to be horizontal, and the Y axis 
 <p align="center"><img width="512" src="https://i.imgur.com/iaO8Tca.png"></p>
 
 # Cell size
-The `Cell size` property designates the distance in meters (for use in-game) between two points on your heightmap. If you multiply the `Grid size` by the `Cell size`, you get the total terrain size. The lower the cell size, the closer together points from your heightmap are. Therefore a lower cell size allows you to have much more detailed bits of terrain. Shown below are two examples of trying to create two hills with a ditch in between them, but with two different cell sizes. 
+The `Cell size` property designates the distance in meters (for use in-game) between two points on your heightmap. If you multiply the `Grid size` by the `Cell size`, you get the total terrain size. The lower the cell size, the closer together points from your heightmap are. Therefore a lower cell size allows you to have much more detailed bits of terrain. Shown below are two examples of trying to create two hills with a ditch in between them, but with two different cell sizes. For this example assume you are looking at the terrain from the side as a cross-section, and the Y-axis denotes the height of the terrain.
 
 10 meter Cell size                    | 2 meter Cell size
 :------------------------------------:|:--------------------------------------:
