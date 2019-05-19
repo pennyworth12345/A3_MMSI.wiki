@@ -1,5 +1,24 @@
 This bulk of information found on this page is from myself (Pennyworth) and ianbanks, some portions of the calculations are from [Miro's bLandscapeTools Blender addon](https://forums.bohemia.net/forums/topic/202768-blandscapetools-introduction/). Most of the information on this page as it currently stands is with respect to having a resolution of one between your terrain size and sat/mask image, i.e. your terrain is the same size as your sat/mask.
 
+# Grid size
+The dimensions of your heightmap are the same as what you'll select for the `Grid size`. A heightmap defines the height of the terrain at a given X and Y coordinate. The options for `Grid size` are all powers of two, this is because it's easy computationally to downscale to a lower power of two, which is done at times as an optimization. What dimensions you choose for your heightmap depends on what size you want your terrain to be and what cell size you want to use.  Something to keep in mind though is that each time you go up another grid size, the number of points defined in that grid are quadrupled. For example, a 16 x 16 grid has 256 points, while a 32 x 32 grid has 1024 points.
+
+If you're having trouble visualizing how the heightmap works, here is an example for a 16 x 16 grid (which you should never use yourself). To start, think back to your youth math classes when you first learned about graphing points on an X and Y plane. You were provided an X and Y coordinate and likely told to draw a dot at those coordinates. However, this is only a two-dimensional space. You can imagine a similar X and Y coordinate system within a heightmap, but instead of a dot at those coordinates, a numerical value is defined, which sets the height at that coordinate pair. This height value defined for a given X and Y coordinate now allows the heightmap to translate into a three-dimensional space that can be used for creating a terrain.
+
+In the example image below consider the X axis to be horizontal, and the Y axis to be vertical. Above, below, left, and right of the square you'll find numbering for the axes. you can pick an X and Y coordinate, such as, six for your X, and two for your Y. This will give you the height of four.
+
+<p align="center"><img width="512" src="https://i.imgur.com/iaO8Tca.png"></p>
+
+# Cell size
+The `Cell size` property designates the distance between two points on your height, with respect to meters for use in-game. If you multiply the `Grid size` by the `Cell size`, you get the total terrain size. The lower the cell size, the closer together points from your heightmap are. Therefore a lower cell size allows you to have much more detailed bits of terrain. Shown below are two examples of trying to create two hills with a ditch in between them, but with two different cell sizes. 
+
+10 meter Cell size                    | 2 meter Cell size
+:------------------------------------:|:--------------------------------------:
+![](https://i.imgur.com/2iQ9PkP.png)  |  ![](https://i.imgur.com/OXKGRED.png)
+
+After seeing that example you would think, "Well then why don't I use the lowest cell size I can?" Yes, you should use the lowest cell size you can, but to a limit. As you get lower and lower in cell size, there is more performance overhead. Like many things in terrain making, it's therefore important to try and strike a balance between quality and performance. [For information on what cell sizes have been used by BI on their maps, see Snakeman's page about grid and cell size](https://pmc.editing.wiki/doku.php?id=arma3:terrain:grid-cell-size).
+
+
 # Tiling of the Satellite and Mask Images
 Due to the size of the satellite and mask images, it's not efficient performance wise to keep the whole images sitting in memory while playing. Instead, the world gets broken up into tiles, which is what Terrain Builder creates when you generate layers. This means that at any given time the game only needs to show you the tiles that are in your character's view. Additionally, the tiles need to overlap to allow for seamless transitions. The number of tiles, the size of the tiles, and the overlap of those tiles are all determined from the mapframe properties you enter. For information on how those mapframe property values are calculated, see the [mapframe calculations section](Mapframe-Information#Mapframe-Properties-Calculations).
 
