@@ -5,7 +5,7 @@ The dimensions of your heightmap are the same as what you'll select for the `Gri
 
 If you're having trouble visualizing how the heightmap works, here is an example for a 16 x 16 grid (which you should never use yourself). To start, think back to your youth math classes when you first learned about graphing points on an X and Y plane. You were provided an X and Y coordinate and likely told to draw a dot at those coordinates. However, this is only a two-dimensional space. You can imagine a similar X and Y coordinate system within a heightmap, but instead of a dot at those coordinates, a numerical value is defined, which sets the height at that coordinate pair. This height value defined for a given X and Y coordinate now allows the heightmap to translate into a three-dimensional space that can be used for creating a terrain.
 
-In the example image below consider the X axis to be horizontal, and the Y axis to be vertical. Above, below, left, and right of the square you'll find numbering for the axes. you can pick an X and Y coordinate, such as, six for your X, and two for your Y. This will give you the height of four.
+In the example image below consider the X axis to be horizontal, and the Y axis to be vertical. Above, below, left, and right of the square you'll find numbering for the axes. You can pick an X and Y coordinate, such as, six for your X, and two for your Y. This will give you the height of four.
 
 <p align="center"><img width="512" src="https://i.imgur.com/iaO8Tca.png"></p>
 
@@ -47,7 +47,7 @@ The image will look initially overwhelming so just focus on one color at a time,
 
 <p align="center"><img width="512" src="https://i.imgur.com/1l6tIFO.jpg"></p>
 
-You may have noticed the first and last rows/columns were of a different size. This first tile will only contain 448 pixels of the source image. This because it's offset both vertically and horizontally by 64 pixels (half of the overlap). However, technically the actual image file needs to be 512 x 512 pixels, and therefore Terrain Builder adds some stretched junk to those areas. The last tile's size is restricted by the right edge of the source image. Therefore the last tile will only be `Terrain size - (Previous tile end - overlap) = 2048 - (1984 - 128) = 192`. Similarly to the first tile, Terrain Builder will add the stretched edge pixels to make the actual image file 512 x 512 pixels. What that stretching looks like is shown in the table below.
+You may have noticed the first and last rows/columns were of a different size. This first tile will only contain 448 pixels of the source image. This because it's offset both vertically and horizontally by 64 pixels (half of the overlap). However, technically the actual image file needs to be 512 x 512 pixels, and therefore Terrain Builder adds some stretched junk to those areas. The last tile's size is restricted by the right edge of the source image. Thus the last tile will only be `Terrain size - (Previous tile end - overlap) = 2048 - (1984 - 128) = 192`. Similarly to the first tile, Terrain Builder will add the stretched edge pixels to make the actual image file 512 x 512 pixels. What that stretching looks like is shown in the table below.
 
 First tile (first row, first column)  |  Last tile (last row, last column)
 :------------------------------------:|:--------------------------------------:
@@ -114,7 +114,7 @@ Final sat grid (cells) = (Sat and mask tile size - Actual overlap) / Cell size
 Satellite segment (px) = (Sat and mask tile size - Actual overlap) / Texture layer size
 ```
 
-The calculation for `Tiles in row` requires first finding the `Actual overlap` value, which is a multi-step process. The `Desired overlap` value is the starting point of finding the overlap, and therefore your `Actual overlap` will never be less than the `Desired overlap`. Generally speaking, the lower the overlap the better, and therefore it's important to start the `Desired overlap` at a lower value, such as 16.
+The calculation for `Tiles in row` requires first finding the `Actual overlap` value, which is a multi-step process. The `Desired overlap` value is the starting point of finding the overlap, and thus your `Actual overlap` will never be less than the `Desired overlap`. Generally speaking, the lower the overlap the better, and therefore it's important to start the `Desired overlap` at a lower value, such as 16.
 
 ```
 startTileSizePixels = Sat and mask tile size - Desired overlap
@@ -143,7 +143,7 @@ Landgrids have multiple important roles:
 When checking for collision of objects, the game will check only the landgrid the object is currently in, and those immediately adjacent to it. This means that collision wouldn't work if an object were to span more than two landgrids. Resultingly, the max size of an object horizontally can vary from one terrain to another, since the landgrid size is dependent on the cell size of a terrain. To try and guarantee an object works on all maps, the recommendation for landgrid size (texture layer size) is as close to 40 meters as you can get. Though for extremely large terrains where your cell size is larger, this may not be possible.
 
 ### Ground texture tiling
-In conjunction with parameters in the RVMATs defined in your `layers.cfg`, the landgrid size dictates how many times a surface texture will repeat within that landgrid size. Here is an example from one of the Tanoa surface RVMATs:
+In conjunction with parameters in the RVMATs defined in your `layers.cfg`, the landgrid (texture layer) size dictates how many times a surface texture will repeat within that landgrid size. This means that the texture layer size and the RVMAT parameter control the scaling of a surface texture. Here is an example from one of the Tanoa surface RVMATs:
 ```
 class Stage1
 {
@@ -170,7 +170,11 @@ class Stage2
 	};
 };
 ```
-The values to note are the aside, and up. The value of 5 means that in any given landgrid, if this texture were to be placed from end to end with itself, it would only occur 5 times. In other words, every `Landgrid / 5` you'd expect to see the texture repeating itself.
+The values to note are the `aside`, and `up`. The value of 5 means that in any given landgrid, if this texture were to be placed from end to end with itself, it would only occur 5 times. In other words, every `Landgrid / 5` meters you'd expect to see the texture repeating itself. All of BI's surface RVMATs for Arma 3 use a value of 5. However, in Arma 2 they used a value of 10. Subsequently, the surface textures for Arma 2 and Arma 3 were designed with different scaling in mind, thus you need to be careful when mixing them. In the table below is a comparison of a texture repeating 5 times in a landgrid, and the same texture repeating 10 times in a landgrid.
+
+Ground texture repeating 5 times per landgrid     | Ground texture repeating 10 times per landgrid
+:------------------------------------------------:|:--------------------------------------:
+![](https://i.imgur.com/WjX1d5U.png)              |  ![](https://i.imgur.com/cRfzZKD.png)
 
 ### Landgrid
 This property should really be called something along the lines of `Landgrids in row`. This value represents the width and height of the terrain, with respect to the number of landgrid cells. Within a single tile, there are `(Tile size - Actual overlap) / Texture layer size` landgrid cells.
