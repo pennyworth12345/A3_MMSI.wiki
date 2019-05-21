@@ -174,7 +174,7 @@ The values to note are the `aside`, and `up`. The value of 5 means that in any g
 
 Ground texture repeating 5 times per landgrid     | Ground texture repeating 10 times per landgrid
 :------------------------------------------------:|:--------------------------------------:
-![](https://i.imgur.com/WjX1d5U.png)              |  ![](https://i.imgur.com/cRfzZKD.png)
+![](https://i.imgur.com/WjX1d5U.png)              |  ![](https://i.imgur.com/6kvodLx.png)
 
 ### Landgrid
 This property should really be called something along the lines of `Landgrids in row`. This value represents the width and height of the terrain, with respect to the number of landgrid cells. Within a single tile, there are `(Tile size - Actual overlap) / Texture layer size` landgrid cells.
